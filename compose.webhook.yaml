@@ -1,0 +1,10 @@
+services:
+  bot:
+    environment:
+      HOST: 0.0.0.0
+      PORT: "80"
+      WEBHOOK_URL: ${WEBHOOK_URL}
+      WEBHOOK_PATH: ${WEBHOOK_PATH}
+      CLIENT_TOKEN: ${CLIENT_TOKEN:-}
+    ports:
+      - "${DOCKER_HOST}:${DOCKER_PORT}:80"
