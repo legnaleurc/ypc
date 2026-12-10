@@ -8,4 +8,9 @@ services:
       DATABASE_URL: sqlite:////mnt/database/bot.sqlite
     volumes:
       - ${DATABASE_DIR}:/mnt/database
+      - /etc/localtime:/etc/localtime:ro
+    logging:
+      driver: journald
+      options:
+        tag: ypc-bot
     command: /app/.venv/bin/python3 -m bot
